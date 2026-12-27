@@ -14,6 +14,8 @@ dated version section and add a comparison link.
 
 ## [Unreleased]
 
+- fix\(launcher\): make startup auto-update opt-in and track fork releases, so a from-source Windows build that fixes the `NUL` credential-mount volume is not silently downgraded to the unpatched upstream release ([PR #1](https://github.com/iannn07/Decepticon/pull/1)).
+
 - Proposed consolidation of the single root version history under `CHAGELOG.md`, preserving all entries and updating the generator, release guidance and references ([PR #2052](https://github.com/BitterSecurity/Decepticon/pull/2052)).
 
 - test\(release\): qualify legacy placeholder-only proxy route ([PR #2047](https://github.com/BitterSecurity/Decepticon/pull/2047)).
