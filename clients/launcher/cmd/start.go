@@ -82,15 +82,20 @@ func checkStartupUpdate(env map[string]string, version string, skip bool) {
 	if skip {
 		return
 	}
-	// Which release stream to track (stable | latest). Default latest.
-	ch := updater.ResolveChannel(config.Get(env, "DECEPTICON_CHANNEL", ""))
+	// Auto-update is opt-in: the launcher never contacts the release channel
+	// unless AUTO_UPDATE is explicitly enabled. A default-on check silently
+	// replaces a from-source or version-pinned build with a channel release —
+	// including downgrading a local build that fixes a bug the published
+	// release still carries. Enable it deliberately with AUTO_UPDATE=true.
 	switch strings.ToLower(strings.TrimSpace(config.Get(env, "AUTO_UPDATE", ""))) {
-	case "false", "0", "no", "off":
-		return
-	default:
+	case "true", "1", "yes", "on":
+		// Which release stream to track (stable | latest). Default latest.
+		ch := updater.ResolveChannel(config.Get(env, "DECEPTICON_CHANNEL", ""))
 		if _, err := promptUpdateFn(version, ch); err != nil {
 			ui.Warning("Update check: " + err.Error())
 		}
+	default:
+		return
 	}
 }
 

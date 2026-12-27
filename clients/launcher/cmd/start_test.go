@@ -275,27 +275,28 @@ func TestCheckStartupUpdate_RoutingMatrix(t *testing.T) {
 		wantPrompt  int
 		description string
 	}{
-		// Given default or legacy truthy settings, require approval.
-		{"", 1, "unset → interactive prompt"},
-		{"  ", 1, "whitespace-only → interactive prompt"},
+		// Auto-update is opt-in: only an explicit truthy value enables the
+		// check; everything else (default included) stays off.
 		{"true", 1, "true → interactive prompt"},
 		{"1", 1, "1 → interactive prompt"},
 		{"yes", 1, "yes → interactive prompt"},
 		{"on", 1, "on → interactive prompt"},
 		{"TRUE", 1, "case-insensitive: TRUE → interactive prompt"},
-		{"prompt", 1, "prompt → interactive prompt"},
-		{"ask", 1, "ask → interactive prompt"},
-		{"interactive", 1, "interactive → interactive prompt"},
-		{"PROMPT", 1, "case-insensitive: PROMPT → interactive prompt"},
-		// Air-gapped / version-pinned: skip entirely.
+		// Default / unset: never contacts the release channel.
+		{"", 0, "unset → skip (opt-in default)"},
+		{"  ", 0, "whitespace-only → skip (opt-in default)"},
+		// Explicit disable values: skip entirely.
 		{"false", 0, "false → skip"},
 		{"0", 0, "0 → skip"},
 		{"no", 0, "no → skip"},
 		{"off", 0, "off → skip"},
-		// Unrecognized / garbage values default to prompt, not silent auto-update
-		{"disabled", 1, "unrecognized value disabled → interactive prompt"},
-		{"skip", 1, "unrecognized value skip → interactive prompt"},
-		{"garbage", 1, "unrecognized value garbage → interactive prompt"},
+		// Unrecognized / garbage values are not truthy, so they stay off.
+		{"prompt", 0, "non-truthy prompt → skip"},
+		{"ask", 0, "non-truthy ask → skip"},
+		{"interactive", 0, "non-truthy interactive → skip"},
+		{"disabled", 0, "unrecognized value disabled → skip"},
+		{"skip", 0, "unrecognized value skip → skip"},
+		{"garbage", 0, "unrecognized value garbage → skip"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.description, func(t *testing.T) {

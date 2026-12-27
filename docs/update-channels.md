@@ -59,9 +59,10 @@ No choice is shown when the installed version is current or newer, for dev
 builds, or when the release check fails. Non-interactive launches show only
 a notice for newer releases and never install an update.
 
-Unset `AUTO_UPDATE`, `prompt`, and legacy `true` / `1` / `yes` / `on` values all
-require this choice. `AUTO_UPDATE=false` (also `0` / `no` / `off`) disables
-the check; `--no-update` disables it for one launch. Explicit
+The startup check is opt-in: only `AUTO_UPDATE=true` (also `1` / `yes` / `on`)
+enables it, and it still requires this choice before installing. Unset /
+default, `AUTO_UPDATE=false` (also `0` / `no` / `off`), and any other value
+leave it off; `--no-update` also disables it for one launch. Explicit
 `decepticon update` remains available.
 
 - **Launcher self-update / `decepticon update`** (`internal/updater`):
